@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Muévete — por tu salud</title>
+  <meta name="description" content="Asociación de Investigación e Innovación en Ejercicio Físico y Tecnologías Aplicadas al Movimiento y la Salud." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#ffffff;
+      --ink:#14161b;
+      --muted:#5d6472;
+      --red:#e53935;
+      --red2:#ff4b4b;
+      --line:#ececf2;
+      --shadow: 0 18px 44px rgba(16,17,20,.10);
+      --r: 18px;
+      --max: 1120px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+    a{color:inherit; text-decoration:none}
+    img{max-width:100%; display:block}
+    .container{max-width:var(--max); margin:0 auto; padding:0 18px}
+    .spacer{height:10px}
+
+    /* Top bar (simple like Canva site: logo centered feel) */
+    header{
+      position: sticky; top:0; z-index:40;
+      background: rgba(255,255,255,.86);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:14px; padding:12px 0;
+    }
+    .brand{display:flex; align-items:center; gap:12px; font-weight:900}
+    .brand img{height:42px; width:auto}
+    .links{display:flex; gap:14px; font-weight:800; color:var(--muted); font-family:"Baloo 2", system-ui}
+    .links a{padding:8px 10px; border-radius:12px}
+    .links a:hover{background:#f7f7fb; color:var(--ink)}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:10px 14px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      font-weight:900;
+      font-family:"Baloo 2", system-ui;
+      letter-spacing:.2px;
+      transition:.18s ease;
+      white-space:nowrap;
+    }
+    .btn-primary{
+      color:#fff;
+      background: linear-gradient(135deg, var(--red), var(--red2));
+      box-shadow: 0 14px 28px rgba(229,57,53,.22);
+    }
+    .btn-primary:hover{box-shadow: 0 18px 34px rgba(229,57,53,.30)}
+    .btn-ghost{
+      background:#fff;
+      border-color: var(--line);
+    }
+    .btn-ghost:hover{background:#f7f7fb}
+
+    /* Canva-ish section spacing */
+    section{padding:58px 0}
+    @media (max-width:860px){ section{padding:46px 0} .links{display:none} }
+
+    /* HERO */
+    .hero{
+      padding-top: 40px;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero::before{
+      content:"";
+      position:absolute; inset:-250px -200px auto -200px;
+      height:680px;
+      background:
+        radial-gradient(closest-side at 20% 35%, rgba(229,57,53,.22), transparent 65%),
+        radial-gradient(closest-side at 70% 20%, rgba(255,75,75,.18), transparent 60%),
+        radial-gradient(closest-side at 85% 60%, rgba(229,57,53,.12), transparent 62%);
+      pointer-events:none;
+    }
+    .hero-wrap{
+      position:relative;
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap:22px;
+      align-items:center;
+    }
+    @media (max-width:940px){ .hero-wrap{grid-template-columns:1fr; gap:16px} }
+
+    .hero-top{
+      display:flex; flex-direction:column; gap:10px;
+      align-items:flex-start;
+    }
+    .title{
+      font-family:"Baloo 2", system-ui;
+      font-weight: 900;
+      letter-spacing:.2px;
+      font-size: clamp(26px, 3.2vw, 44px);
+      line-height:1.06;
+      margin:0;
+      text-transform: uppercase;
+    }
+    .lead{
+      margin:0;
+      color: var(--ink);
+      font-family:"Baloo 2", system-ui;
+      font-weight: 800;
+      font-size: clamp(18px, 2.2vw, 24px);
+    }
+    .hero-actions{display:flex; gap:12px; flex-wrap:wrap; margin-top:6px}
+    .scribble{
+      display:inline-flex; align-items:center; gap:10px;
+      color: var(--muted);
+      font-weight:800;
+      background: rgba(255,255,255,.75);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding:8px 12px;
+      font-family:"Baloo 2", system-ui;
+    }
+    .dot{width:10px; height:10px; border-radius:999px; background: var(--red)}
+    .hero-card{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .hero-card .img{
+      position:relative;
+      aspect-ratio: 4 / 3;
+      overflow:hidden;
+      background: #fff;
+    }
+    .hero-card .img img{width:100%; height:100%; object-fit:cover}
+    .hero-card .img::after{
+      content:"";
+      position:absolute; inset:0;
+      background: radial-gradient(circle at 30% 20%, rgba(255,255,255,.42), transparent 55%);
+      pointer-events:none;
+    }
+    .hero-card .body{padding:16px 18px 18px}
+    .pillrow{display:flex; gap:10px; flex-wrap:wrap}
+    .pill{
+      padding:8px 12px;
+      border-radius:999px;
+      background:#f7f7fb;
+      border:1px solid var(--line);
+      color:var(--muted);
+      font-family:"Baloo 2", system-ui;
+      font-weight:900;
+      font-size: 13px;
+    }
+
+    /* Decorative doodles */
+    .doodle{
+      position:absolute;
+      pointer-events:none;
+      opacity:.95;
+      filter: drop-shadow(0 8px 18px rgba(16,17,20,.08));
+    }
+    .d1{left:-10px; top:120px; width:74px}
+    .d2{right:10px; top:90px; width:70px}
+    .d3{right:40px; bottom:26px; width:90px}
+    .d4{left:30px; bottom:16px; width:110px; opacity:.85}
+    @media (max-width:940px){
+      .d1,.d2,.d3,.d4{display:none}
+    }
+
+    /* SECTION HEADS */
+    .h2{
+      margin:0;
+      font-family:"Baloo 2", system-ui;
+      font-weight: 900;
+      letter-spacing:.2px;
+      text-transform: uppercase;
+      font-size: clamp(22px, 2.4vw, 32px);
+      line-height:1.1;
+    }
+    .tag{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:8px 12px;
+      border-radius: 999px;
+      color:#fff;
+      font-family:"Baloo 2", system-ui;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--red), var(--red2));
+      box-shadow: 0 14px 28px rgba(229,57,53,.20);
+      margin-bottom:10px;
+      text-transform: uppercase;
+      letter-spacing:.3px;
+      font-size: 13px;
+    }
+    .sub{
+      margin:10px 0 0;
+      color: var(--muted);
+      font-weight: 700;
+      line-height: 1.6;
+      max-width: 80ch;
+    }
+
+    /* CARDS GRID */
+    .grid4{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap:16px;
+      margin-top:18px;
+    }
+    .grid3{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:16px;
+      margin-top:18px;
+    }
+    @media (max-width:980px){
+      .grid4{grid-template-columns: repeat(2, 1fr)}
+    }
+    @media (max-width:680px){
+      .grid3{grid-template-columns:1fr}
+      .grid4{grid-template-columns:1fr}
+    }
+    .card{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius: var(--r);
+      box-shadow: 0 12px 26px rgba(16,17,20,.06);
+      padding:16px;
+      position:relative;
+      overflow:hidden;
+    }
+    .card .top{
+      display:flex; align-items:center; gap:12px; margin-bottom:10px;
+    }
+    .iconbox{
+      width:44px; height:44px;
+      border-radius: 14px;
+      background: rgba(229,57,53,.10);
+      border:1px solid rgba(229,57,53,.16);
+      display:flex; align-items:center; justify-content:center;
+      flex: 0 0 auto;
+    }
+    .iconbox img{width:26px; height:26px}
+    .card h3{
+      margin:0;
+      font-family:"Baloo 2", system-ui;
+      font-weight: 900;
+      font-size: 15px;
+      letter-spacing:.2px;
+      text-transform: uppercase;
+      line-height:1.15;
+    }
+    .card p, .card li{
+      margin:0;
+      color: var(--muted);
+      font-weight: 700;
+      line-height: 1.55;
+      font-size: 14px;
+    }
+    .card ul{margin:0; padding-left:18px}
+    .card li{margin:7px 0}
+
+    /* FEATURED */
+    .featured .big{
+      padding:0;
+    }
+    .featured .thumb{
+      aspect-ratio: 16 / 9;
+      background:#fff;
+      overflow:hidden;
+      border-bottom: 1px solid var(--line);
+    }
+    .featured .thumb img{width:100%; height:100%; object-fit:cover}
+    .featured .content{padding:16px}
+    .featured .content h3{margin-bottom:8px}
+    .featured .content p{font-size: 14px}
+
+    /* TEAM */
+    .team-row{
+      margin-top:22px;
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap:16px;
+    }
+    @media (max-width:980px){ .team-row{grid-template-columns: repeat(2, 1fr)} }
+    @media (max-width:680px){ .team-row{grid-template-columns: 1fr} }
+    .person{
+      padding:0;
+      overflow:hidden;
+      border-radius: 20px;
+    }
+    .person .avatar{
+      aspect-ratio: 4 / 3;
+      background:#fff;
+      overflow:hidden;
+      border-bottom:1px solid var(--line);
+    }
+    .person .avatar img{width:100%; height:100%; object-fit:cover}
+    .person .content{padding:16px}
+    .person .name{
+      margin:0 0 8px;
+      font-family:"Baloo 2", system-ui;
+      font-weight: 900;
+      letter-spacing:.2px;
+      text-transform: uppercase;
+      font-size: 16px;
+    }
+
+    /* CTA */
+    .cta-band{
+      border-radius: 28px;
+      padding:26px;
+      border:1px solid rgba(229,57,53,.18);
+      background:
+        radial-gradient(circle at 20% 40%, rgba(229,57,53,.18), transparent 55%),
+        radial-gradient(circle at 85% 20%, rgba(255,75,75,.14), transparent 55%),
+        #fff;
+      box-shadow: var(--shadow);
+      display:flex; align-items:center; justify-content:space-between; gap:18px;
+      position:relative;
+      overflow:hidden;
+    }
+    .cta-band strong{
+      font-family:"Baloo 2", system-ui;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing:.2px;
+      font-size: 18px;
+      display:block;
+    }
+    .cta-band p{margin:6px 0 0; color:var(--muted); font-weight:800}
+    @media (max-width:860px){ .cta-band{flex-direction:column; align-items:flex-start} }
+
+    /* Footer */
+    footer{
+      border-top:1px solid var(--line);
+      padding:22px 0 34px;
+      color:var(--muted);
+      font-weight:700;
+    }
+    .foot{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:14px; flex-wrap:wrap;
+    }
+    .social{display:flex; gap:10px; flex-wrap:wrap}
+    .social a{
+      padding:10px 12px;
+      border-radius: 14px;
+      border:1px solid var(--line);
+      background:#fff;
+      font-family:"Baloo 2", system-ui;
+      font-weight:900;
+      color:var(--ink);
+    }
+    .social a:hover{background:#f7f7fb}
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="container">
+    <nav class="nav" aria-label="Navegación">
+      <a class="brand" href="#inicio" aria-label="Ir al inicio">
+        <img src="Muevete_Logo.png" alt="Muévete" />
+      </a>
+      <div class="links" aria-label="Secciones">
+        <a href="#que-es">¿Qué es?</a>
+        <a href="#actividades">Actividades</a>
+        <a href="#destacado">Destacado</a>
+        <a href="#equipo">Equipo</a>
+        <a href="#comunidad">Comunidad</a>
+      </div>
+      <div style="display:flex; gap:10px; align-items:center">
+        <a class="btn btn-ghost" href="#que-es">Ver más</a>
+        <a class="btn btn-primary" href="#comunidad">Únete</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-wrap">
+        <div class="hero-top">
+          <div class="scribble"><span class="dot" aria-hidden="true"></span> Sitio ilustrado • Blanco & rojo</div>
+          <h1 class="title">ASOCIACIÓN DE INVESTIGACIÓN E INNOVACIÓN EN EJERCICIO FÍSICO Y TECNOLOGÍAS APLICADAS AL MOVIMIENTO Y LA SALUD</h1>
+          <p class="lead">¿Cómo podemos ayudarte para que empieces a moverte?</p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#comunidad">Quiero formar parte</a>
+            <a class="btn btn-ghost" href="#que-es">¿Qué es Muévete?</a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Imagen principal">
+          <img class="doodle d1" src="ESTRELLA.svg" alt="" aria-hidden="true">
+          <img class="doodle d2" src="ESTRELA PEQUEÑA.svg" alt="" aria-hidden="true">
+          <img class="doodle d3" src="LAZO.svg" alt="" aria-hidden="true">
+          <img class="doodle d4" src="onda.svg" alt="" aria-hidden="true">
+
+          <div class="img">
+            <img src="fondo sin logo.png" alt="Actividad física y salud" />
+          </div>
+          <div class="body">
+            <div class="pillrow" aria-label="Etiquetas">
+              <span class="pill">Salud</span>
+              <span class="pill">Bienestar</span>
+              <span class="pill">Ejercicio físico</span>
+              <span class="pill">Innovación tecnológica</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUE ES -->
+  <section id="que-es">
+    <div class="container">
+      <div class="tag">¿QUÉ ES MUÉVETE?</div>
+      <h2 class="h2">Promoción de salud, bienestar y calidad de vida</h2>
+      <p class="sub">
+        La asociación de investigación Muévete tiene como fines principales la promoción de la salud, el bienestar y la calidad de vida de la sociedad a través de la actividad física, el ejercicio físico y la innovación tecnológica aplicada a la salud.
+      </p>
+
+      <div class="grid3" aria-label="Puntos clave">
+        <article class="card">
+          <div class="top">
+            <div class="iconbox"><img src="Cuadro.svg" alt="" aria-hidden="true"></div>
+            <h3>Enfermedades crónicas</h3>
+          </div>
+          <p>Ejercicio para prevenir y mejorar enfermedades crónicas.</p>
+        </article>
+
+        <article class="card">
+          <div class="top">
+            <div class="iconbox"><img src="Cuadro.svg" alt="" aria-hidden="true"></div>
+            <h3>Prevención y recuperación</h3>
+          </div>
+          <p>Prevención y recuperación de lesiones funcionales.</p>
+        </article>
+
+        <article class="card">
+          <div class="top">
+            <div class="iconbox"><img src="Cuadro.svg" alt="" aria-hidden="true"></div>
+            <h3>Hábitos activos</h3>
+          </div>
+          <p>Impulso de hábitos de vida activos y saludables.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACTIVIDADES -->
+  <section id="actividades">
+    <div class="container">
+      <h2 class="h2">¿CUÁLES SON NUESTRAS ACTIVIDADES?</h2>
+
+      <div class="grid4" aria-label="Actividades">
+        <article class="card">
+          <div class="top">
+            <div class="iconbox"><img src="Cuadro.svg" alt="" aria-hidden="true"></div>
+            <h3>PROMOCIÓN DE SALUD Y PREVENCIÓN</h3>
+          </div>
+          <ul>
+            <li>Métodos de ejercicio basados en la evidencia.</li>
+            <li>Prevención y recuperación de lesiones funcionales.</li>
+            <li>Impulso de hábitos de vida activos y saludables.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="top">
+            <div class="iconbox"><img src="Cuadro.svg" alt="" aria-hidden="true"></div>
+            <h3>INVESTIGACIÓN Y TECNOLOGÍA</h3>
+          </div>
+          <ul>
+            <li>Métodos de ejercicio basados en la evidencia.</li>
+            <li>Participación en eventos científicos y técnicos.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="top">
+            <div class="iconbox"><img src="Cuadro.svg" alt="" aria-hidden="true"></div>
+            <h3>INNOVACIÓN Y TRANSFERENCIA</h3>
+          </div>
+          <ul>
+            <li>Formación y capacitación profesional continua.</li>
+            <li>Desarrollo de tecnología aplicada a la salud.</li>
+            <li>Aplicación práctica de programas en la comunidad.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="top">
+            <div class="iconbox"><img src="Cuadro.svg" alt="" aria-hidden="true"></div>
+            <h3>DIVULGACIÓN SOCIAL</h3>
+          </div>
+          <ul>
+            <li>Impulso y financiación de proyectos de investigación.</li>
+            <li>Divulgación abierta del conocimiento y los resultados.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESTACADO -->
+  <section id="destacado">
+    <div class="container">
+      <h2 class="h2">LO MÁS DESTACADO DE ESTE MES</h2>
+
+      <div class="grid3 featured" aria-label="Proyectos destacados">
+        <article class="card big">
+          <div class="thumb"><img src="IDHEAPP.png" alt="Proyecto IDHEApp" /></div>
+          <div class="content">
+            <h3>MUEVETE LIDERA EL PROYECTO IDHEAPP</h3>
+            <p>
+              IDHEApp es un proyecto europeo que utiliza una aplicación digital accesible para promover estilos de vida activos y saludables en jóvenes con discapacidad intelectual, involucrando también a familias, educadores y cuidadores. A través de tecnología inclusiva, retos motivadores y apoyo educativo.
+            </p>
+          </div>
+        </article>
+
+        <article class="card big">
+          <div class="thumb"><img src="Weapom.png" alt="Proyecto WEAPOM" /></div>
+          <div class="content">
+            <h3>MUEVETE LIDERA EL PROYECTO WEAPOM</h3>
+            <p>
+              WEAPOM es un proyecto financiado a nivel nacional para el desarrollo e implementación de una herramienta mHealth que permita promover el estilo de vida de mujeres postmenopáusicas, previniendo así la osteoporosis y las fracturas por fragilidad.
+            </p>
+          </div>
+        </article>
+
+        <article class="card big">
+          <div class="thumb"><img src="Hernia.png" alt="Proyecto POWHER" /></div>
+          <div class="content">
+            <h3>MUEVETE LIDERA EL PROYECTO POWHER</h3>
+            <p>
+              Proyecto liderado por investigadores del Hospital Virgen del Rocío que evalúa si un programa de ejercicio físico preoperatorio (supervisado o mediante app), integrado en protocolos ERAS, mejora el dolor, la fuerza abdominal y la calidad de vida tras la cirugía de hernia incisional frente al tratamiento estándar.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EQUIPO -->
+  <section id="equipo">
+    <div class="container">
+      <h2 class="h2">CONOCE A NUESTRO EQUIPO</h2>
+
+      <div class="team-row" aria-label="Equipo">
+        <article class="card person">
+          <div class="avatar"><img src="Caricatura Adri.png" alt="Adrián Feria" /></div>
+          <div class="content">
+            <p class="name">ADRIÁN FERIA</p>
+            <p>Dr. en Ciencias de la Actividad Física y el Deporte, enfocado en la mejora de la salud a través del ejercicio físico. Vivir mejor es aprender día a día.</p>
+          </div>
+        </article>
+
+        <article class="card person">
+          <div class="avatar"><img src="Caricatura Borja.png" alt="Borja Sañudo" /></div>
+          <div class="content">
+            <p class="name">BORJA SAÑUDO</p>
+            <p>Amplia experiencia en el estudio del entrenamiento físico aplicado a poblaciones clínicas y patología crónica.</p>
+          </div>
+        </article>
+
+        <article class="card person">
+          <div class="avatar"><img src="Caricatura Ale.png" alt="Alejandro Muñoz" /></div>
+          <div class="content">
+            <p class="name">ALEJANDRO MUÑOZ</p>
+            <p>Profesor investigador especialista en control de la carga de entrenamiento y su efecto en la fatiga y la salud.</p>
+          </div>
+        </article>
+
+        <article class="card person">
+          <div class="avatar"><img src="Caricatura Antonio.png" alt="Antonio J. Sánchez" /></div>
+          <div class="content">
+            <p class="name">ANTONIO J. SÁNCHEZ</p>
+            <p>Profesor e investigador enamorado de la nutrición y el ejercicio físico orientado a la salud y el rendimiento físico.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMUNIDAD -->
+  <section id="comunidad">
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <strong>¿QUIERES FORMAR PARTE DE NUESTRA COMUNIDAD?</strong>
+          <p>Para enviar comentarios o dudas, mandá un mail a <b>info@mueveteportusalud.es</b></p>
+        </div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap">
+          <a class="btn btn-primary" href="mailto:info@mueveteportusalud.es">Enviar email</a>
+          <a class="btn btn-ghost" href="#inicio">Volver arriba</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div class="brand" aria-label="Marca">
+        <img src="Muevete_Logo.png" alt="Muévete" />
+      </div>
+      <div class="social" aria-label="Redes">
+        <a href="mailto:info@mueveteportusalud.es">Email</a>
+        <a target="_blank" rel="noopener" href="https://www.instagram.com/por_tu_salud_muevete/">Instagram</a>
+        <a target="_blank" rel="noopener" href="https://x.com/mueveteporsalud">X</a>
+        <a target="_blank" rel="noopener" href="https://www.linkedin.com/in/muevete-asociaci%C3%B3n-de-investigaci%C3%B3n-e-innovaci%C3%B3n-9928023ab/">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
